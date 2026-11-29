@@ -1,5 +1,6 @@
 import yaml
 from pathlib import Path
+
 BASE_DIR = Path(__file__).parent
 CONFIG_PATH = BASE_DIR / "config.yaml"
 RULES_DIR = BASE_DIR / "rules"
