@@ -1,8 +1,11 @@
--- Rule: Check for null customer name values
--- Purpose: Ensure customer name is always populated for analytics
+cat > dq_engine/rules/check_null_customer_name.sql <<'EOF'
+-- Rule: check_null_customer_name
+-- Description: Identify customers with missing names
+-- Rule Type: Completeness
 
-SELECT 
-    COUNT(*) AS null_customer_name_count,
-    COUNT(*)*1.0/(SELECT COUNT(*) FROM customers) AS null_customer_name_percentageM customers
-WHERE customer_name IS NULL
-AND is_active = 1;
+SELECT
+    customer_id,
+    customer_name
+FROM customers
+WHERE customer_name IS NULL;
+EOF
